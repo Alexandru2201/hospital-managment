@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:hospital_managment.Models"
+             x:Class="hospital_managment.Views.DoctorsPage"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- Toolbar -->
+        <HorizontalStackLayout Grid.Row="0" Padding="12,8" Spacing="8">
+            <Button Text="New Doctor"
+                    Command="{Binding ShowCreateCommand}"
+                    BackgroundColor="#198754" TextColor="White" CornerRadius="6"/>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                               VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <!-- Error banner -->
+        <Frame Grid.Row="1" IsVisible="{Binding HasError}"
+               BackgroundColor="#FDECEA" BorderColor="#DC3545"
+               CornerRadius="6" Padding="10" Margin="12,0">
+            <Label Text="{Binding ErrorMessage}" TextColor="#DC3545" FontSize="13"/>
+        </Frame>
+
+        <!-- Inline form -->
+        <Frame Grid.Row="2" IsVisible="{Binding IsFormVisible}"
+               BackgroundColor="#F8F9FA" BorderColor="#DEE2E6"
+               CornerRadius="8" Margin="12,4" Padding="16">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="{Binding FormTitle}" FontAttributes="Bold" FontSize="15"/>
+
+                <Label Text="Full Name"/>
+                <Entry Text="{Binding FormFullName}" Placeholder="Dr. FirstName LastName"/>
+
+                <Label Text="Email"/>
+                <Entry Text="{Binding FormEmail}" Placeholder="doctor@hospital.com" Keyboard="Email"/>
+
+                <Label Text="Department"/>
+                <Picker ItemsSource="{Binding Departments}"
+                        SelectedItem="{Binding FormDept}"
+                        ItemDisplayBinding="{Binding Name}"/>
+
+                <HorizontalStackLayout Spacing="8">
+                    <Button Text="Save"
+                            Command="{Binding SaveCommand}"
+                            BackgroundColor="#0D6EFD" TextColor="White" CornerRadius="6"
+                            IsEnabled="{Binding IsNotBusy}"/>
+                    <Button Text="Cancel"
+                            Command="{Binding CancelFormCommand}"
+                            BackgroundColor="#6C757D" TextColor="White" CornerRadius="6"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Doctor list -->
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Doctors}"
+                        EmptyView="No doctors found."
+                        Margin="12,4">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Doctor">
+                    <Frame BorderColor="#DEE2E6" CornerRadius="8" Margin="0,4" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding FullName}" FontAttributes="Bold"/>
+                                <Label Text="{Binding Email}"    FontSize="12" TextColor="Gray"/>
+                                <Label Text="{Binding DepartmentName}" FontSize="12" TextColor="#0D6EFD"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Edit"
+                                    CommandParameter="{Binding .}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditCommand}"
+                                    BackgroundColor="Transparent" TextColor="#0D6EFD"/>
+                            <Button Grid.Column="2" Text="Delete"
+                                    CommandParameter="{Binding .}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCommand}"
+                                    BackgroundColor="Transparent" TextColor="#DC3545"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

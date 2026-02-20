@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+             x:Class="hospital_managment.Views.BookAppointmentPage"
+             Title="{Binding FormTitle}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <!-- Error banner -->
+            <Frame IsVisible="{Binding HasError}"
+                   BackgroundColor="#FDECEA" BorderColor="#DC3545"
+                   CornerRadius="6" Padding="10">
+                <Label Text="{Binding ErrorMessage}" TextColor="#DC3545" FontSize="13"/>
+            </Frame>
+
+            <Label Text="Doctor"/>
+            <Picker ItemsSource="{Binding Doctors}"
+                    SelectedItem="{Binding SelectedDoctor}"
+                    ItemDisplayBinding="{Binding DisplayName}"
+                    Title="Select doctor"/>
+
+            <!-- Patient picker - Admin only -->
+            <Label Text="Patient" IsVisible="{Binding ShowPatientPicker}"/>
+            <Picker ItemsSource="{Binding Patients}"
+                    SelectedItem="{Binding SelectedPatient}"
+                    ItemDisplayBinding="{Binding FullName}"
+                    Title="Select patient"
+                    IsVisible="{Binding ShowPatientPicker}"/>
+
+            <Label Text="Date"/>
+            <DatePicker Date="{Binding AppointmentDate}"
+                        MinimumDate="{x:Static sys:DateTime.Today}"/>
+
+            <Label Text="Time"/>
+            <TimePicker Time="{Binding AppointmentTime}"/>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center"/>
+
+            <HorizontalStackLayout Spacing="10" Margin="0,10,0,0">
+                <Button Text="Save"
+                        Command="{Binding SaveCommand}"
+                        BackgroundColor="#0D6EFD" TextColor="White" CornerRadius="8"
+                        IsEnabled="{Binding IsNotBusy}" HorizontalOptions="FillAndExpand"/>
+                <Button Text="Cancel"
+                        Command="{Binding CancelCommand}"
+                        BackgroundColor="#6C757D" TextColor="White" CornerRadius="8"
+                        HorizontalOptions="FillAndExpand"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

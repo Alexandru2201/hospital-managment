@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:hospital_managment.Models"
+             x:Class="hospital_managment.Views.DepartmentsPage"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- Toolbar -->
+        <HorizontalStackLayout Grid.Row="0" Padding="12,8" Spacing="8">
+            <Button Text="New Department"
+                    Command="{Binding ShowCreateCommand}"
+                    BackgroundColor="#198754" TextColor="White" CornerRadius="6"/>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                               VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <!-- Error banner -->
+        <Frame Grid.Row="1" IsVisible="{Binding HasError}"
+               BackgroundColor="#FDECEA" BorderColor="#DC3545"
+               CornerRadius="6" Padding="10" Margin="12,0">
+            <Label Text="{Binding ErrorMessage}" TextColor="#DC3545" FontSize="13"/>
+        </Frame>
+
+        <!-- Inline form -->
+        <Frame Grid.Row="2" IsVisible="{Binding IsFormVisible}"
+               BackgroundColor="#F8F9FA" BorderColor="#DEE2E6"
+               CornerRadius="8" Margin="12,4" Padding="16">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="{Binding FormTitle}" FontAttributes="Bold" FontSize="15"/>
+                <Label Text="Name"/>
+                <Entry Text="{Binding FormName}" Placeholder="Department name (3-50 chars)"/>
+                <HorizontalStackLayout Spacing="8">
+                    <Button Text="Save"
+                            Command="{Binding SaveCommand}"
+                            BackgroundColor="#0D6EFD" TextColor="White" CornerRadius="6"
+                            IsEnabled="{Binding IsNotBusy}"/>
+                    <Button Text="Cancel"
+                            Command="{Binding CancelFormCommand}"
+                            BackgroundColor="#6C757D" TextColor="White" CornerRadius="6"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- List -->
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Departments}"
+                        EmptyView="No departments found."
+                        Margin="12,4">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Department">
+                    <Frame BorderColor="#DEE2E6" CornerRadius="8" Margin="0,4" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <Label Grid.Column="0" Text="{Binding Name}"
+                                   FontSize="15" VerticalOptions="Center"/>
+                            <Button Grid.Column="1" Text="Edit"
+                                    CommandParameter="{Binding .}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditCommand}"
+                                    BackgroundColor="Transparent" TextColor="#0D6EFD"/>
+                            <Button Grid.Column="2" Text="Delete"
+                                    CommandParameter="{Binding .}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCommand}"
+                                    BackgroundColor="Transparent" TextColor="#DC3545"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:hospital_managment.Models"
+             x:Class="hospital_managment.Views.AppointmentsPage"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Toolbar -->
+        <HorizontalStackLayout Grid.Row="0" Padding="12,8" Spacing="8">
+            <Button Text="+ Book Appointment"
+                    Command="{Binding BookCommand}"
+                    IsVisible="{Binding IsPatient}"
+                    BackgroundColor="#198754" TextColor="White" CornerRadius="6"/>
+            <Button Text="+ New Appointment"
+                    Command="{Binding BookCommand}"
+                    IsVisible="{Binding IsAdmin}"
+                    BackgroundColor="#198754" TextColor="White" CornerRadius="6"/>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                               VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <!-- Error banner -->
+        <Frame Grid.Row="1" IsVisible="{Binding HasError}"
+               BackgroundColor="#FDECEA" BorderColor="#DC3545"
+               CornerRadius="6" Padding="10" Margin="12,0">
+            <Label Text="{Binding ErrorMessage}" TextColor="#DC3545" FontSize="13"/>
+        </Frame>
+
+        <!-- Appointment list -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Appointments}"
+                        EmptyView="No appointments found."
+                        Margin="12,4">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Appointment">
+                    <Frame BorderColor="#DEE2E6" CornerRadius="8" Margin="0,4" Padding="12">
+                        <VerticalStackLayout Spacing="4">
+
+                            <!-- Date and Status badge -->
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0"
+                                       Text="{Binding AppointmentDate, StringFormat='{0:dd MMM yyyy HH:mm}'}"
+                                       FontAttributes="Bold" FontSize="15"/>
+                                <Frame Grid.Column="1"
+                                       BackgroundColor="{Binding StatusColor}"
+                                       CornerRadius="4" Padding="6,2" HasShadow="False">
+                                    <Label Text="{Binding StatusLabel}" TextColor="White" FontSize="11"/>
+                                </Frame>
+                            </Grid>
+
+                            <Label Text="{Binding DoctorName, StringFormat='Dr. {0}'}" FontSize="13"/>
+                            <Label Text="{Binding PatientName, StringFormat='Patient: {0}'}" FontSize="13"/>
+
+                            <!-- Action buttons -->
+                            <HorizontalStackLayout Spacing="6" Margin="0,6,0,0">
+
+                                <!-- Patient: Cancel -->
+                                <Button Text="Cancel"
+                                        IsVisible="{Binding CanCancel}"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.CancelCommand}"
+                                        BackgroundColor="#DC3545" TextColor="White"
+                                        CornerRadius="6" FontSize="12" Padding="8,4"/>
+
+                                <!-- Admin: Confirm -->
+                                <Button Text="Confirm"
+                                        IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsAdmin}"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ConfirmCommand}"
+                                        BackgroundColor="#0D6EFD" TextColor="White"
+                                        CornerRadius="6" FontSize="12" Padding="8,4">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding CanConfirm}" Value="False">
+                                            <Setter Property="IsVisible" Value="False" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+
+                                <!-- Admin: Complete -->
+                                <Button Text="Complete"
+                                        IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsAdmin}"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.CompleteCommand}"
+                                        BackgroundColor="#198754" TextColor="White"
+                                        CornerRadius="6" FontSize="12" Padding="8,4">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding CanComplete}" Value="False">
+                                            <Setter Property="IsVisible" Value="False" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+
+                                <!-- Patient: Leave Review -->
+                                <Button Text="Review"
+                                        IsVisible="{Binding CanReview}"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.GoToReviewCommand}"
+                                        BackgroundColor="#FFC107" TextColor="#212529"
+                                        CornerRadius="6" FontSize="12" Padding="8,4"/>
+
+                                <!-- Review added indicator -->
+                                <Label Text="Reviewed"
+                                       IsVisible="{Binding HasReview}"
+                                       TextColor="#198754" FontSize="12"
+                                       VerticalOptions="Center"/>
+
+                                <!-- Admin: Edit -->
+                                <Button Text="Edit"
+                                        IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsAdmin}"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditCommand}"
+                                        BackgroundColor="Transparent" TextColor="#0D6EFD"
+                                        FontSize="12" Padding="4"/>
+
+                                <!-- Admin: Delete -->
+                                <Button Text="Delete"
+                                        IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsAdmin}"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCommand}"
+                                        BackgroundColor="Transparent" TextColor="#DC3545"
+                                        FontSize="12" Padding="4"/>
+
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="hospital_managment.Views.LoginPage"
+             Title="Login"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="16" VerticalOptions="Center">
+
+            <Label Text="Hospital Management"
+                   FontSize="24" FontAttributes="Bold"
+                   HorizontalOptions="Center" Margin="0,0,0,20"/>
+
+            <!-- Error banner -->
+            <Frame IsVisible="{Binding HasError}"
+                   BackgroundColor="#FDECEA" BorderColor="#DC3545"
+                   CornerRadius="6" Padding="10">
+                <Label Text="{Binding ErrorMessage}" TextColor="#DC3545" FontSize="13"/>
+            </Frame>
+
+            <Label Text="Email"/>
+            <Entry Placeholder="email@example.com"
+                   Text="{Binding Email}"
+                   Keyboard="Email"
+                   AutomationId="EmailEntry"/>
+
+            <Label Text="Password"/>
+            <Entry Placeholder="Password"
+                   Text="{Binding Password}"
+                   IsPassword="True"
+                   AutomationId="PasswordEntry"/>
+
+            <Button Text="Login"
+                    Command="{Binding LoginCommand}"
+                    BackgroundColor="#0D6EFD"
+                    TextColor="White"
+                    CornerRadius="8"
+                    Margin="0,10,0,0"
+                    IsEnabled="{Binding IsNotBusy}"/>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

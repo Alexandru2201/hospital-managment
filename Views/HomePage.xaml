@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="hospital_managment.Views.HomePage"
+             Title="Home">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Label Text="{Binding WelcomeMessage}"
+                   FontSize="20" FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="{Binding Role, StringFormat='Role: {0}'}"
+                   HorizontalOptions="Center" TextColor="Gray"/>
+
+            <VerticalStackLayout IsVisible="{Binding IsAdmin}" Spacing="10">
+                <Label Text="Admin Panel" FontSize="16" FontAttributes="Bold" Margin="0,16,0,4"/>
+                <Button Text="Departments"
+                        Command="{Binding GoToDepartmentsCommand}"
+                        Style="{StaticResource NavButtonStyle}"/>
+                <Button Text="Doctors"
+                        Command="{Binding GoToDoctorsCommand}"
+                        Style="{StaticResource NavButtonStyle}"/>
+                <Button Text="All Appointments"
+                        Command="{Binding GoToAppointmentsCommand}"
+                        Style="{StaticResource NavButtonStyle}"/>
+                <Button Text="Reviews"
+                        Command="{Binding GoToReviewsCommand}"
+                        Style="{StaticResource NavButtonStyle}"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding IsDoctor}" Spacing="10">
+                <Label Text="Doctor Panel" FontSize="16" FontAttributes="Bold" Margin="0,16,0,4"/>
+                <Button Text="My Schedule"
+                        Command="{Binding GoToAppointmentsCommand}"
+                        Style="{StaticResource NavButtonStyle}"/>
+                <Button Text="Reviews"
+                        Command="{Binding GoToReviewsCommand}"
+                        Style="{StaticResource NavButtonStyle}"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding IsPatient}" Spacing="10">
+                <Label Text="Patient Panel" FontSize="16" FontAttributes="Bold" Margin="0,16,0,4"/>
+                <Button Text="My Appointments"
+                        Command="{Binding GoToAppointmentsCommand}"
+                        Style="{StaticResource NavButtonStyle}"/>
+                <Button Text="Reviews"
+                        Command="{Binding GoToReviewsCommand}"
+                        Style="{StaticResource NavButtonStyle}"/>
+            </VerticalStackLayout>
+
+            <Button Text="Logout"
+                    Command="{Binding LogoutCommand}"
+                    BackgroundColor="#DC3545"
+                    TextColor="White"
+                    CornerRadius="8"
+                    Margin="0,30,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

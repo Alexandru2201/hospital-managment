@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:hospital_managment.Models"
+             x:Class="hospital_managment.Views.ReviewsPage"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <ActivityIndicator Grid.Row="0"
+                           IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center" Margin="0,8"/>
+
+        <Frame Grid.Row="1" IsVisible="{Binding HasError}"
+               BackgroundColor="#FDECEA" BorderColor="#DC3545"
+               CornerRadius="6" Padding="10" Margin="12,0">
+            <Label Text="{Binding ErrorMessage}" TextColor="#DC3545" FontSize="13"/>
+        </Frame>
+
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Reviews}"
+                        EmptyView="No reviews yet."
+                        Margin="12,4">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Review">
+                    <Frame BorderColor="#DEE2E6" CornerRadius="8" Margin="0,4" Padding="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding DoctorName}" FontAttributes="Bold"/>
+                            <Label Text="{Binding PatientName}" FontSize="13"/>
+                            <Label Text="{Binding AppointmentDate, StringFormat='{0:dd MMM yyyy}'}"
+                                   FontSize="12" TextColor="Gray"/>
+                            <Label Text="{Binding Rating, StringFormat='Rating: {0}/5'}" FontSize="13"/>
+                            <Label Text="{Binding Comment}" FontSize="13"
+                                   IsVisible="{Binding Comment, Converter={StaticResource IsNotNullConverter}}"/>
+                            <HorizontalStackLayout Spacing="8" Margin="0,6,0,0">
+                                <Button Text="Edit"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditCommand}"
+                                        BackgroundColor="Transparent" TextColor="#0D6EFD" FontSize="12"/>
+                                <Button Text="Delete"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCommand}"
+                                        BackgroundColor="Transparent" TextColor="#DC3545" FontSize="12"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
